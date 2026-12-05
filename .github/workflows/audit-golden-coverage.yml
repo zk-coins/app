@@ -2,7 +2,7 @@ name: Audit Golden Coverage
 
 on:
   # Runs on every pull request regardless of target branch so the
-  # feature → staging → develop → main flow gets a pre-merge audit
+  # feature → develop → staging → main flow gets a pre-merge audit
   # gate at every layer. Mirrors `audit-button-coverage.yml`.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]

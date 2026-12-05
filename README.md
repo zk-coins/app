@@ -130,7 +130,15 @@ e2e/                    # Playwright specs + visual baselines
 
 ### Branch flow
 
-Feature PRs target **`staging`** (the integration buffer), which is auto-promoted to `develop` → DEV, then `develop` → `main` → PRD via auto-release PRs. `develop` and `main` reject direct pushes. Run `npm run lint` and `npm run build` before pushing. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md#git-workflow).
+**All pull requests target `develop`.**
+
+| Branch    | Purpose                                   | Deploys to                                       |
+| --------- | ----------------------------------------- | ------------------------------------------------ |
+| `develop` | Integration branch — every PR merges here | DEV ([dev.zkcoins.app](https://dev.zkcoins.app)) |
+| `staging` | Release candidate                         | nothing                                          |
+| `main`    | Production                                | PRD ([zkcoins.app](https://zkcoins.app))         |
+
+Release path: **`develop` → `staging` → `main`**. A release PR `develop` → `staging` and then a release PR `staging` → `main` are opened automatically; humans merge both. AI agents may merge their own PRs into `develop` once the required reviews passed and CI is fully green. Run `npm run lint` and `npm run build` before pushing. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md#git-workflow).
 
 ## Protocol
 
