@@ -10,10 +10,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   # `push: develop` keeps the authoritative post-merge gate. The
-  # release PR (develop → staging) re-runs CI on its own `synchronize`
-  # event, but the app's release PR has no equivalent `ci:full` /
-  # heavy-gate semantics, so the push trigger remains as the canonical
-  # source of truth for the post-merge SHA.
+  # release PRs (develop → staging, staging → main) re-run CI on their
+  # own `synchronize` event, but the app's release PRs have no
+  # equivalent `ci:full` / heavy-gate semantics, so the push trigger
+  # remains as the canonical source of truth for the post-merge SHA.
   push:
     branches: [develop]
 
